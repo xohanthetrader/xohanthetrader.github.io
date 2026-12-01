@@ -53,6 +53,7 @@
     border-width: 0px;
     font-size: 100%;
     transition: background-color 0.2s, box-shadow 0.2s;
+    color: var(--nord1);
 }
 .barbutton:hover{
     background-color: var(--nord9);
@@ -69,8 +70,17 @@
     font-variant: small-caps;
     border-width: 0px;
     background-color: var(--nord10);
+    color: var(--nord1);
 }
 .profile{
     height: var(--barSize);
     width: var(--barSize);
+}
+.ascii{
+    width: 100%;
+    font-family: "IBM Plex Mono", monospace;
+    font-weight: 500;
+    font-size: x-large;
+    color: var(--nord1);
+    text-align: center;
 }

@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.11" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <meta name="author" content="Bharat Haria" />
+  <title>Decidability and Definability of Existential Value Constraints with Concatenation</title>
+  <script defer=""
+  src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js"
+  type="text/javascript"></script>
+</head>
+<body>
+<header id="title-block-header">
+<h1 class="title">Decidability and Definability of Existential Value
+Constraints with Concatenation</h1>
+<p class="author">Bharat Haria</p>
+<p class="date">Summer 2026</p>
+</header>
+<p>This paper is concerned with definability results of the existential
+fragment of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>,
+a theory of string constraints with valuation constrains and
+concatenation. Key results of this paper are of the strength of this
+theory with respect to other arithmetic theories and theories of
+strings, as well as definability results within a smaller definable
+fragment of this theory. Decidability results presented involve a mix of
+arithmetization and automatic procedures.</p>
+<div class="definition">
+<p><strong>Definition 1</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+<span class="citation" data-cites="strings">(Berzish et al.
+2023)</span>). <em>The theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+is the existential fragment of the first order theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup><mo>,</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><mi>⋅</mi><mo>,</mo><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mi>+</mi><mo>,</mo><mo>≤</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(\Sigma^\star,\mathbb{N},\cdot,|-|,+,\leq)</annotation></semantics></math>
+where</em></p>
+<ul>
+<li><p><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Σ</mi><mo>=</mo><mrow><mo stretchy="true" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><mo stretchy="true" form="postfix">}</mo></mrow></mrow><annotation encoding="application/x-tex">\Sigma = \left\{ 0,1 \right\}</annotation></semantics></math></em></p></li>
+<li><p><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi mathvariant="double-struck">ℕ</mi><annotation encoding="application/x-tex">\mathbb{N}</annotation></semantics></math>
+is the natural numbers</em></p></li>
+<li><p><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋅</mi><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>
+is the composition operator between strings</em></p></li>
+<li><p><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>−</mi><mo stretchy="false" form="prefix">|</mo><mo>:</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup><mo>→</mo><mi mathvariant="double-struck">ℕ</mi></mrow><annotation encoding="application/x-tex">|-| : \Sigma^\star \to \mathbb{N}</annotation></semantics></math>
+gives the binary valuation of a string</em></p></li>
+<li><p><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>+</mi><annotation encoding="application/x-tex">+</annotation></semantics></math>
+is the addition operation of natural numbers</em></p></li>
+<li><p><em><math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mo>≤</mo><annotation encoding="application/x-tex">\leq</annotation></semantics></math>
+is over the natural numbers</em></p></li>
+</ul>
+<p><em>The syntax of the language is defined as follows where we let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>χ</mi><mrow><mi>S</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>,</mo><msub><mi>χ</mi><mrow><mi>N</mi><mi>u</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\chi_{String},\chi_{Num}</annotation></semantics></math>
+denote the sets of string and natural number variables respectively and
+we let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>n</mi><mo>,</mo><msub><mi>x</mi><mi>s</mi></msub><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">s,n,x_{s},x_{n}</annotation></semantics></math>
+be arbitrary in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mo>⋆</mo></msup><mo>,</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><msub><mi>χ</mi><mrow><mi>S</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>,</mo><msub><mi>χ</mi><mrow><mi>N</mi><mi>u</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\{0,1\}^\star , \mathbb{N}, \chi_{String},\chi_{Num}</annotation></semantics></math>
+respectively.</em></p>
+<div class="bnf*">
+<img src = "a.png">
+</div>
+</div>
+<p>This theory is an extension of the decidable theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_n</annotation></semantics></math><span
+class="citation" data-cites="strings">(Berzish et al. 2023)</span> which
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+extends by the concatenation
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>⋅</mi><annotation encoding="application/x-tex">\cdot</annotation></semantics></math>)
+operation. As such, we can first consider decidable fragments of the
+extension with concatenation in the case of a single concatenation
+between variables and constants.</p>
+<div class="theorem">
+<p><strong>Theorem 1</strong> (Left Variables). <em>The fragment where
+we restrict concatenation terms to the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>a</mi></mrow><annotation encoding="application/x-tex">x \cdot a</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">x \in \chi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">a \in \Sigma^\star</annotation></semantics></math>
+is decidable.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> As this is a theory without string equalities, we can
+say that all constraints are either of the form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo>⋅</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">|x \cdot \alpha| = m</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">\alpha \in \Sigma^\star</annotation></semantics></math>,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">x \in \chi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>∈</mo><mi mathvariant="double-struck">ℤ</mi></mrow><annotation encoding="application/x-tex">m \in \mathbb{Z}</annotation></semantics></math>,
+or is a linear constraint on integers (which may involve the variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>).
+We can consider an arithmetization of this as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><msup><mn>2</mn><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">|x|2^{len(\alpha)} + |\alpha| = m</annotation></semantics></math></p>
+<p>As we have the fact that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+is a constant during the arithmetization process, both
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>α</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">len(\alpha)</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\alpha|</annotation></semantics></math>
+will be replaced with their respective values so the final arithmetic
+statement contains no multiplications between two variables nor does it
+include any use of the length predicate. As such, this is a sentence of
+the theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_{n}</annotation></semantics></math>
+and therefore, by this reduction, this fragment of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+is decidable. ◻</p>
+</div>
+<p>Before the next fragment it is known that the theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_{n}</annotation></semantics></math>
+is reducible to Generalised Semenov Arithmetic <span class="citation"
+data-cites="open">(Haase and Starchak 2025)</span>. This is done by
+encoding strings as natural numbers by the bijection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo>:</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup><mo>→</mo><mi mathvariant="double-struck">ℕ</mi><mo>\</mo><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo stretchy="false" form="postfix">}</mo></mrow><annotation encoding="application/x-tex">h : \Sigma^\star \to \mathbb{N} \setminus \{0\}</annotation></semantics></math>,
+defined as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">h(x) = |1x|</annotation></semantics></math>,
+and then we have that</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>x</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>S</mi><mi>E</mi><mi>M</mi></mrow></msub><mo>≡</mo><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msup><mn>2</mn><mi>z</mi></msup><mo>∧</mo><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>z</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>∧</mo><msub><mi>y</mi><mn>1</mn></msub><mo>≤</mo><mi>s</mi><mo>∧</mo><msub><mi>y</mi><mn>2</mn></msub><mo>&gt;</mo><mi>s</mi><mo>∧</mo><mi>x</mi><mo>=</mo><mi>s</mi><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">n(s,x)_{SEM} \equiv  y_1 = 2^{z} \wedge y_2 = 2^{z+1} \wedge y_1 \leq s \wedge y_2 &gt; s \wedge x = s - y_1</annotation></semantics></math></p>
+<p>where we have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">|s| = x</annotation></semantics></math>
+if and only if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">n(h(s),x)</annotation></semantics></math>.
+It is from this interpretation that the decidability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_{n}</annotation></semantics></math>
+is provable. This theory is decidable by use of a class of restricted
+counter machines known as LAVASS <span class="citation"
+data-cites="lavass">(Draghici et al. 2024)</span>.</p>
+<p>As an example of how this works, consider the sentence</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">5 = |s|</annotation></semantics></math></p>
+<p>This is clearly satisfied by the string
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>=</mo><mn>101</mn></mrow><annotation encoding="application/x-tex">s = 101</annotation></semantics></math>.
+Let us see how the reduction can also show this. We reduce it by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>n</mi><mrow><mi>S</mi><mi>E</mi><mi>M</mi></mrow></msub><annotation encoding="application/x-tex">n_{SEM}</annotation></semantics></math>
+to the following</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mn>5</mn><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>S</mi><mi>E</mi><mi>M</mi></mrow></msub><mo>≡</mo><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><msup><mn>2</mn><mi>z</mi></msup><mo>∧</mo><msub><mi>y</mi><mn>2</mn></msub><mo>=</mo><msup><mn>2</mn><mrow><mi>z</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>∧</mo><msub><mi>y</mi><mn>1</mn></msub><mo>≤</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><msub><mi>y</mi><mn>2</mn></msub><mo>&gt;</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mn>5</mn><mo>=</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>−</mo><msub><mi>y</mi><mn>1</mn></msub></mrow><annotation encoding="application/x-tex">n(h(s),5)_{SEM} \equiv  y_1 = 2^{z} \wedge y_2 = 2^{z+1} \wedge y_1 \leq h(s) \wedge y_2 &gt; h(s) \wedge 5 = h(s) - y_1</annotation></semantics></math></p>
+<p>Interpreting what this says, we have
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>5</mn><mo>+</mo><msup><mn>2</mn><mi>z</mi></msup><mo>=</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">5 + 2^{z} = h(s)</annotation></semantics></math>
+and that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>&lt;</mo><msup><mn>2</mn><mrow><mi>z</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">h(s) &lt; 2^{z + 1}</annotation></semantics></math>
+As such, we can say that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>z</mi></msup><mo>&gt;</mo><mn>5</mn></mrow><annotation encoding="application/x-tex">2^z &gt; 5</annotation></semantics></math>.
+Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>z</mi></msup><mo>≥</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">2^z \ge 8</annotation></semantics></math>.
+Letting
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z = 3</annotation></semantics></math>
+We get the following satisfying assignment
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mtable><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>z</mi></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>3</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>y</mi><mn>1</mn></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>8</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><msub><mi>y</mi><mn>2</mn></msub></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>16</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mtd><mtd columnalign="left" style="text-align: left; padding-left: 0"><mo>=</mo><mn>13</mn></mtd></mtr><mtr><mtd columnalign="right" style="text-align: right; padding-right: 0"></mtd></mtr></mtable><annotation encoding="application/x-tex">\begin{align*}
+    z &amp;= 3 \\
+    y_1 &amp;= 8 \\
+    y_2 &amp;= 16 \\
+    h(s) &amp;= 13 \\
+\end{align*}</annotation></semantics></math></p>
+<p>From here we have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mn>13</mn><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mi>h</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mn>1101</mn><mo stretchy="false" form="prefix">|</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>101</mn></mrow><annotation encoding="application/x-tex">h^{-1}(13) = h^{-1}(|1101|) = 101</annotation></semantics></math>,
+as required.</p>
+<p>There are also similar satisfying assignments for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>&gt;</mo><mn>3</mn></mrow><annotation encoding="application/x-tex">z &gt; 3</annotation></semantics></math>.
+For a different
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+we would get
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mn>2</mn><mi>z</mi></msup><mo>+</mo><mn>5</mn><mo>&gt;</mo><mn>8</mn></mrow><annotation encoding="application/x-tex">h(s) = 2^z + 5 &gt; 8</annotation></semantics></math>.
+As such, the binary representation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">h(s)</annotation></semantics></math>
+is
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>10</mn><mi>n</mi></msup><mn>101</mn></mrow><annotation encoding="application/x-tex">10^n101</annotation></semantics></math>,
+so
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mi>h</mi><mrow><mi>−</mi><mn>1</mn></mrow></msup><mo stretchy="false" form="prefix">(</mo><mi>h</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mn>0</mn><mi>n</mi></msup><mn>101</mn></mrow><annotation encoding="application/x-tex">h^{-1}(h(s)) = 0^n101</annotation></semantics></math>,
+which corresponds to the rest of the satisfying assignments of the
+original string equation.</p>
+<div class="theorem">
+<p><strong>Theorem 2</strong> (Right Variables). <em>The theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>,
+where we have that the restriction of concatenation to
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">a  \cdot  x</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>∈</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">x \in \chi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>a</mi><mo>∈</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">a \in \Sigma^\star</annotation></semantics></math>,
+is decidable.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The arithmetization procedure used in the procedure
+above does not work, as in the expression
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>α</mi><mo stretchy="false" form="prefix">|</mo><msup><mn>2</mn><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|\alpha|2^{len(x)} + |x|</annotation></semantics></math>
+We have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><annotation encoding="application/x-tex">2^{len(x)}</annotation></semantics></math>
+is not a constant and is a function of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+relying on a length predicate we do not have access to, so this fails.
+Instead, what we do is replace each instance of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">\alpha \cdot x</annotation></semantics></math>
+with a fresh variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>.
+This gives us a system of equations in the theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_{n}</annotation></semantics></math>,
+which is a theory solvable by automata. The next step is to ensure the
+correct relation between the variables
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>.
+This requires us to give a decision procedure for the fragment of string
+equality where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>α</mi><mo>⋅</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">z = \alpha \cdot x</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>z</mi><mo>∈</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">x,z \in \chi</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">\alpha \in \Sigma^\star</annotation></semantics></math>.</p>
+<p>We do this by constructing a synchronous multitape (G)NFA. The two
+tapes we care about are the tapes for the variables
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>.
+We attempt to non-deterministically read the string
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>α</mi><annotation encoding="application/x-tex">\alpha</annotation></semantics></math>
+on the tape for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>.
+When this has been done successfully, we can transition into the
+accepting state. From here, we stay in the accepting state if the values
+read on the tapes for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+are the same, otherwise we fail. This therefore only accepts pairs of
+string
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x,z</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>z</mi><mo>=</mo><mi>α</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">z = \alpha x</annotation></semantics></math>.
+We then intersect this automata with the automata used to solve the
+sentences in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mi>n</mi></msub><annotation encoding="application/x-tex">T_{n}</annotation></semantics></math>
+to solve the system for this entire fragment. ◻</p>
+</div>
+<p>From these two theorems, we can construct a smaller fragment of the
+language that is decidable.</p>
+<div class="definition">
+<p><strong>Definition 2</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>).
+<em>We define the theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>
+by extending the first of the decidable fragments of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+discussed in Theorems 1 by the second discussed in Theorem 2. The syntax
+of this language is given as follows, where we let
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>,</mo><mi>n</mi><mo>,</mo><msub><mi>x</mi><mi>s</mi></msub><mo>,</mo><msub><mi>x</mi><mi>n</mi></msub></mrow><annotation encoding="application/x-tex">s,n,x_{s},x_{n}</annotation></semantics></math>
+be arbitrary in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">{</mo><mn>0</mn><mo>,</mo><mn>1</mn><msup><mo stretchy="false" form="postfix">}</mo><mo>⋆</mo></msup><mo>,</mo><mi mathvariant="double-struck">ℕ</mi><mo>,</mo><msub><mi>χ</mi><mrow><mi>S</mi><mi>t</mi><mi>r</mi><mi>i</mi><mi>n</mi><mi>g</mi></mrow></msub><mo>,</mo><msub><mi>χ</mi><mrow><mi>N</mi><mi>u</mi><mi>m</mi></mrow></msub></mrow><annotation encoding="application/x-tex">\{0,1\}^\star , \mathbb{N}, \chi_{String},\chi_{Num}</annotation></semantics></math>
+respectively</em></p>
+<div class="bnf*">
+<img src="a2.png"
+</div>
+</div>
+<p>The struggle with the more general fragment is that the tapes are
+aligned at the least significant digit, so if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi><mo>∈</mo><mi>χ</mi></mrow><annotation encoding="application/x-tex">x,y \in \chi</annotation></semantics></math>
+and then have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>⋅</mo><mi>y</mi><mo>=</mo><mi>z</mi></mrow><annotation encoding="application/x-tex">x \cdot y = z</annotation></semantics></math>,
+then a problem arises as the string for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+will start to be read before the strings of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>
+and, further still, these string may end up being different lengths so
+would start at different points on the tape. This makes it hard to
+compare the "first character" of variables as these may occur at
+different points along the tape and would require some form of
+memory.</p>
+<p>Before attempting to prove or disprove the decidability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>,
+it is worth considering what exactly is definable in this logic.</p>
+<div class="definition">
+<p><strong>Definition 3</strong>. <em>The Büchi Predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(m,n)</annotation></semantics></math>
+is true whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is the greatest power of two dividing
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+<span class="citation" data-cites="survey">(Bès 2002)</span></em></p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 3</strong>. <em>The Büchi Predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(m,n)</annotation></semantics></math>
+is definable in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We construct the predicate as follows
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>n</mi><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mn>1</mn><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">V_2(m,n) \equiv |z| = 0 \wedge |1z| = n \wedge |x1z| = m</annotation></semantics></math>
+We first acknowledge the fact that, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is indeed a power of 2, we have that any string representation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+should take the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0</mn><mo>⋆</mo></msup><mn>1</mn><msup><mn>0</mn><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">0^\star 1 0^p</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+is determined by
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is a power of two. This is characterized in the first two conjuncts,
+with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">|z| = 0</annotation></semantics></math>
+checking if the string is all zeroes, as only such a string can have a
+zero valuation. We then note that if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+has a power of two
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>p</mi></msup><annotation encoding="application/x-tex">2^p</annotation></semantics></math>
+dividing it, its binary representation must be of the form
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>0</mn><mo>⋆</mo></msup><mi>α</mi><msup><mn>0</mn><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">0^\star \alpha 0^p</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>∈</mo><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">\alpha \in \Sigma^\star</annotation></semantics></math>.
+However, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>α</mi><mo>=</mo><mi>β</mi><msup><mn>0</mn><mi>q</mi></msup></mrow><annotation encoding="application/x-tex">\alpha = \beta 0^q</annotation></semantics></math>
+we then have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mi>q</mi></mrow></msup><annotation encoding="application/x-tex">2^{p+q}</annotation></semantics></math>
+divides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>,
+meaning
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>p</mi></msup><annotation encoding="application/x-tex">2^p</annotation></semantics></math>
+won’t be the greatest power of two, which is why we add the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mn>1</mn><annotation encoding="application/x-tex">1</annotation></semantics></math>
+in the middle in the final conjunct. ◻</p>
+</div>
+<p>This tells us that this theory is at least as strong as Büchi
+Arithmetic. As such, we can use undecidability results for extensions of
+Büchi arithmetic. If a function causes Büchi Arithmetic to become
+undecidable, then its definability in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+will lead to its undecidability. One strong extension we can make is
+extending this theory to include word equations so this would be general
+equalities between strings.</p>
+<div class="definition">
+<p><strong>Definition 4</strong>. <em>The predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(m,n)</annotation></semantics></math>
+is true if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+is the least power of two strictly greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.</em></p>
+</div>
+<div class="lemma">
+<p><strong>Lemma 1</strong>. <em>The predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(m,n)</annotation></semantics></math>
+is definable in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> The predicate is given as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><mrow><mo stretchy="true" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><mi>m</mi><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mn>10</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><mi>m</mi><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mn>10</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>n</mi><mo stretchy="true" form="postfix">)</mo></mrow><mo>∨</mo><mrow><mo stretchy="true" form="prefix">(</mo><mi>m</mi><mo>=</mo><mn>0</mn><mo>∧</mo><mi>n</mi><mo>=</mo><mn>1</mn><mo stretchy="true" form="postfix">)</mo></mrow></mrow><annotation encoding="application/x-tex">\Lambda(m,n) \equiv \left( |x| = 0 \wedge |1x| \le m \wedge |10x| &gt; m \wedge |10x| = n \right) \vee \left( m = 0 \wedge n = 1 \right)</annotation></semantics></math></p>
+<p>As the binary strings
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>10</mn><mi>p</mi></msup><annotation encoding="application/x-tex">10^p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>100</mn><mi>p</mi></msup><annotation encoding="application/x-tex">100^p</annotation></semantics></math>
+represent subsequent powers of 2, namely
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mi>p</mi></msup><annotation encoding="application/x-tex">2^p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{p+1}</annotation></semantics></math>,
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+is between the two of them, then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><annotation encoding="application/x-tex">2^{p+1}</annotation></semantics></math>
+is the least power of two greater than
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>.
+We also have a special case for zero as there is no power of two that is
+less than it. ◻</p>
+</div>
+<p>From here we can define a canonical representation of a number.</p>
+<div class="definition">
+<p><strong>Definition 5</strong>. <em>A string
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+is the canonical representation of a number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">|s| = m</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>s</mi><mo>∉</mo><msup><mn>0</mn><mo>+</mo></msup><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">s \not \in 0^+\Sigma^\star</annotation></semantics></math>.</em></p>
+</div>
+<p>Then show we can check if a number is in its canonical form.</p>
+<div class="lemma">
+<p><strong>Lemma 2</strong>. <em>The predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Cn(s)</annotation></semantics></math>,
+which is true if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>s</mi><annotation encoding="application/x-tex">s</annotation></semantics></math>
+is canonical, is definable in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> If we have two strings
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>,</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x,y</annotation></semantics></math>
+such that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x| = |y|</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(|x|,n) \wedge \Lambda(|y|,n)</annotation></semantics></math>
+is satisfiable where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">n = 2^p</annotation></semantics></math>.
+Here we have then that the canonical string for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x|</annotation></semantics></math>
+should have length
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>.
+If we have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi><mo>&gt;</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">len(x) = q &gt; p</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><msup><mn>2</mn><mrow><mi>q</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>&gt;</mo><msup><mn>2</mn><mrow><mi>q</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>&gt;</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">|1x| = 2^{q+1} + |x| &gt; 2^{q+1} &gt; 2^{p+1}</annotation></semantics></math>
+but, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">len(y) = p</annotation></semantics></math>,
+then
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><msup><mn>2</mn><mi>p</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">|1y| = 2^{p} + |y| &lt; 2^{p + 1}</annotation></semantics></math>.
+Therefore, in this case,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(|1y|,2^{p+1})</annotation></semantics></math>
+holds but
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(|1x|,2^{p+1})</annotation></semantics></math>
+doesn’t. We also have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><msup><mn>2</mn><mi>p</mi></msup><mo>,</mo><msup><mn>2</mn><mrow><mi>p</mi><mo>+</mo><mn>1</mn></mrow></msup><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">\Lambda(2^p,2^{p+1})</annotation></semantics></math>
+should hold. From this we can form the predicate as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>s</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo>,</mo><mi>m</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Cn(s) \equiv \Lambda(|s|,n) \wedge \Lambda(|1s|,m) \wedge \Lambda(n,m)</annotation></semantics></math> ◻</p>
+</div>
+<p>As checking if a string is canonical is the same as making sure there
+are no leading zeroes, this predicate allows us to check if a string
+starts with a 1.</p>
+<p>Given the fact that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>+</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">len(xy) = len(x) + len(y)</annotation></semantics></math>,
+and we have an equality of strings, it’s now natural to define
+predicates to compare strings.</p>
+<div class="definition">
+<p><strong>Definition 6</strong>. <em>The predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mi>y</mi></mrow><annotation encoding="application/x-tex">x =_{\Sigma} y</annotation></semantics></math>
+is true when
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>
+are the same string.</em></p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 4</strong>. <em>The predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mi>y</mi></mrow><annotation encoding="application/x-tex">x =_{\Sigma} y</annotation></semantics></math>
+is definable in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> This is expressed by the following predicate
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mi>y</mi><mo>≡</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>y</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">x =_{\Sigma} y \equiv |1x| = |1y|</annotation></semantics></math>
+In the case that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>p</mi></mrow><annotation encoding="application/x-tex">len(x) = len(y) = p</annotation></semantics></math>,
+the place value of the one is the same in both strings. As such,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mi>p</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><msup><mn>2</mn><mi>p</mi></msup><mo>+</mo><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">2^p + |x| = |1x| = |1y| = 2^p + |y|</annotation></semantics></math>,
+therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mi>y</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|x| = |y|</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">len(x) = len(y)</annotation></semantics></math>,
+therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">x = y</annotation></semantics></math>.</p>
+<p>On the other hand, if
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>=</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>&gt;</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>q</mi></mrow><annotation encoding="application/x-tex">p = len(x) &gt; len(y) = q</annotation></semantics></math>,
+we have that this should never be satisfied. We have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><msup><mn>2</mn><mrow><mi>q</mi><mo>+</mo><mn>1</mn></mrow></msup></mrow><annotation encoding="application/x-tex">|1y| &lt; 2^{q+1}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>≥</mo><msup><mn>2</mn><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">|1x| \ge 2^p</annotation></semantics></math>.
+By the assumption, we have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>p</mi><mo>≥</mo><mi>q</mi><mo>+</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">p \ge q + 1</annotation></semantics></math>
+and, therefore,
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>q</mi><mo>+</mo><mn>1</mn></mrow></msup><mo>≤</mo><msup><mn>2</mn><mi>p</mi></msup></mrow><annotation encoding="application/x-tex">2^{q+1} \le 2^p</annotation></semantics></math>,
+therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>&lt;</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo></mrow><annotation encoding="application/x-tex">|1y| &lt; |1x|</annotation></semantics></math>. ◻</p>
+</div>
+<div class="theorem">
+<p><strong>Theorem 5</strong>. <em>The predicates
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>=</mo><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">=_{len}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>≤</mo><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">\leq_{len}</annotation></semantics></math>
+are definable in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We have first that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mo>=</mo><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow></msub><mi>y</mi><mo>≡</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>y</mi><mo stretchy="false" form="prefix">|</mo><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">x =_{len} y \equiv \Lambda(|1x|,n) \wedge \Lambda(|1y|,n)</annotation></semantics></math>
+As
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msup><mn>2</mn><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo></mrow></msup><mo>≤</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>x</mi><mo stretchy="false" form="prefix">|</mo><mo>≤</mo><msup><mn>2</mn><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">2^{len(x)} \le |1x| \le 2^{len(x + 1)}</annotation></semantics></math>,
+we have then that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>=</mo><msup><mn>2</mn><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>+</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow></msup></mrow><annotation encoding="application/x-tex">n = 2^{len(x + 1)}</annotation></semantics></math>
+and similarly for y. Using this equality predicate we then get that
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><msub><mo>≤</mo><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow></msub><mi>y</mi><mo>≡</mo><mi>z</mi><mi>x</mi><msub><mo>=</mo><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow></msub><mi>y</mi></mrow><annotation encoding="application/x-tex">x \le_{len} y \equiv zx =_{len} y</annotation></semantics></math> ◻</p>
+</div>
+<p>As such, we can interpret Presburger arithmetic <span
+class="citation" data-cites="dmitry">(Chistikov 2024)</span> in the
+lengths of strings where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>n</mi><mo>∈</mo><mi mathvariant="double-struck">ℕ</mi></mrow><annotation encoding="application/x-tex">n \in \mathbb{N}</annotation></semantics></math>
+can be represented by any
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">len(x) = n</annotation></semantics></math>
+and equality is as defined above and concatenation is addition. This
+motivates the above definition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mo>≤</mo><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow></msub><annotation encoding="application/x-tex">\le_{len}</annotation></semantics></math>
+by the fact that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>m</mi><mo>≤</mo><mi>n</mi><mo>⇔</mo><mi>m</mi><mo>+</mo><mi>p</mi><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">m \le n \iff m + p = n</annotation></semantics></math>,
+which can be reinterpreted with strings by replacing addition with
+concatenation and using the appropriate definition of equality as
+above.</p>
+<div class="definition">
+<p><strong>Definition 7</strong>
+(<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math><span
+class="citation" data-cites="strings">(Berzish et al. 2023)</span>).
+<em>The theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{lc}</annotation></semantics></math>
+of word equations with length and concatenation is defined as
+follows</em></p>
+<div class="bnf*">
+<img src="a3.png">
+</div>
+</div>
+<div class="theorem">
+<p><strong>Theorem 6</strong>. <em>The theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math>
+can be interpreted in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We do this by interpreting all the terms in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math>
+in the strings of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>.
+We define the interpretations of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="double-struck">ℕ</mi><mrow><mi>l</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\mathbb{N}_{lc}</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>⋆</mo></msubsup><annotation encoding="application/x-tex">\Sigma_{lc}^\star</annotation></semantics></math>
+as follows, alongside how we interpret terms</p>
+<p>We let the set of natural numbers in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math>
+denoted
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi mathvariant="double-struck">ℕ</mi><mrow><mi>l</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">\mathbb{N}_{lc}</annotation></semantics></math>
+be interpreted as the set of string
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mn>0</mn><mo>⋆</mo></msup><annotation encoding="application/x-tex">0^\star</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+interpreting terms with a bijection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><msub><mi mathvariant="double-struck">ℕ</mi><mrow><mi>l</mi><mi>c</mi></mrow></msub><mo>→</mo><msup><mn>0</mn><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">f : \mathbb{N}_{lc} \to 0^\star</annotation></semantics></math>
+defined as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><msup><mn>0</mn><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">f(n) = 0^n</annotation></semantics></math></p>
+<p>We let the set of string in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math>
+denoted
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi mathvariant="normal">Σ</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>⋆</mo></msubsup><annotation encoding="application/x-tex">\Sigma^\star_{lc}</annotation></semantics></math>
+be interpreted the set of strings
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">1\Sigma^\star</annotation></semantics></math>
+in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+interpreting terms with a bijection
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo>:</mo><msubsup><mi mathvariant="normal">Σ</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>⋆</mo></msubsup><mo>→</mo><mn>1</mn><msup><mi mathvariant="normal">Σ</mi><mo>⋆</mo></msup></mrow><annotation encoding="application/x-tex">f : \Sigma^\star_{lc} \to 1\Sigma^\star</annotation></semantics></math>
+defined as
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mn>1</mn><mi>s</mi></mrow><annotation encoding="application/x-tex">f(s) = 1s</annotation></semantics></math></p>
+<p>As such, we can differentiate between the two sets by checking what
+the first character of a string is.</p>
+<p>We then need to implement the length and concatenation functions,
+which are done as follows
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>n</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo>≡</mo><mi>C</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mi>n</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn><mo>∧</mo><mi mathvariant="normal">Λ</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mn>10</mn><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">len(s,n)_{nc} \equiv Cn(s) \wedge |n| = 0 \wedge \Lambda(s,10n)</annotation></semantics></math></p>
+<p>where
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>=</mo><mi>n</mi><mo>⇔</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">len(s) = n \Longleftrightarrow len(g(s),f(n))</annotation></semantics></math>.</p>
+<p>Composition is given as</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>m</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo>≡</mo><mi>x</mi><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mn>1</mn><msup><mi>x</mi><mo>′</mo></msup><mo>∧</mo><mi>y</mi><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mn>1</mn><msup><mi>y</mi><mo>′</mo></msup><mo>∧</mo><mi>z</mi><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mn>1</mn><msup><mi>x</mi><mo>′</mo></msup><msup><mi>y</mi><mo>′</mo></msup></mrow><annotation encoding="application/x-tex">Comp(x,y,z)_{nc} \equiv x =_{\Sigma} 1x&#39; \wedge y =_{\Sigma} 1y&#39; \wedge z =_{\Sigma} 1x&#39;y&#39;</annotation></semantics></math></p>
+<p>where an occurrence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi><mi>y</mi></mrow><annotation encoding="application/x-tex">xy</annotation></semantics></math>
+in a string of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{lc}</annotation></semantics></math>
+is replaced with a fresh variable
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>z</mi><annotation encoding="application/x-tex">z</annotation></semantics></math>
+and an additional constraint
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>C</mi><mi>o</mi><mi>m</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>g</mi><mo stretchy="false" form="prefix">(</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Comp(g(x),g(y),z)</annotation></semantics></math>.</p>
+<p>Therefore
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>↦</mo><mo stretchy="false" form="prefix">|</mo><mi>s</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn><mo>,</mo><mi>C</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>C</mi><mi>o</mi><mi>m</mi><mi>p</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo>,</mo><mi>z</mi><mo stretchy="false" form="postfix">)</mo><mo>,</mo><mi>l</mi><mi>e</mi><mi>n</mi><mo stretchy="false" form="prefix">(</mo><mi>s</mi><mo>,</mo><mi>n</mi><msub><mo stretchy="false" form="postfix">)</mo><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo>,</mo><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mo>,</mo><mi>⋅</mi><mo>,</mo><msub><mo>≤</mo><mrow><mi>l</mi><mi>e</mi><mi>n</mi></mrow></msub><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">(s \mapsto |s| = 0,Cn(s),Comp(x,y,z),len(s,n)_{nc},=_{\Sigma},\cdot,\le_{len})</annotation></semantics></math>
+can be used to construct
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{lc}</annotation></semantics></math>
+with equality. ◻</p>
+</div>
+<p>This is a useful interpretation as the decidability of the theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math>
+is itself is unknown in of itself <span class="citation"
+data-cites="strings">(Berzish et al. 2023)</span>. This means a proof of
+the decidability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><annotation encoding="application/x-tex">T_{nc}</annotation></semantics></math>
+also decides
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math>.</p>
+<p>Reflecting on the function definitions, we can note (excluding the
+logical interpretations of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msubsup><mi>T</mi><mrow><mi>l</mi><mi>c</mi></mrow><mo>=</mo></msubsup><annotation encoding="application/x-tex">T^{=}_{lc}</annotation></semantics></math>)
+that all the functions apart from
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>
+are contained within the theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>,
+giving us a relatively expressive decidable fragment. Despite the
+predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>
+not falling into
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>,
+the fragment of this theory extended with
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>
+is decidable.</p>
+<div class="theorem">
+<p><strong>Theorem 7</strong>. <em>The theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>
+extended with the Büchi Predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(m,n)</annotation></semantics></math>
+is decidable.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> This proof proceeds similarly to the decision
+procedure for the decidable theory from Theorem 2. We note that the
+problematic clause in the definition of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">V_2(m,n)</annotation></semantics></math>
+is the clause
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mi>x</mi><mn>1</mn><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>m</mi></mrow><annotation encoding="application/x-tex">|x1z| = m</annotation></semantics></math>
+as this makes use of two concatenations. We can however note that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>n</mi></mrow><annotation encoding="application/x-tex">|1z| = n</annotation></semantics></math>,
+so we have that
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>1</mn><mi>z</mi></mrow><annotation encoding="application/x-tex">1z</annotation></semantics></math>
+is the binary representation of the number
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+Therefore, we require that the binary representation of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+ends in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+As such, we construct an NFA that, when the tape for
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>
+begins to be read, stays in an accepting state if and only if the bits
+of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>m</mi><annotation encoding="application/x-tex">m</annotation></semantics></math>
+agree with those of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>n</mi><annotation encoding="application/x-tex">n</annotation></semantics></math>.
+This is fine as they are both aligned at the least significant
+bit. ◻</p>
+</div>
+<p>We can note that this proof alludes at the decidability of another
+predicate that allows us to discuss more about the concatenation between
+two variables or more than two objects.</p>
+<div class="definition">
+<p><strong>Definition 8</strong>. <em>The Suffix Predicate defined by
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>u</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><mi>y</mi><msub><mo>=</mo><mi mathvariant="normal">Σ</mi></msub><mi>z</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">Suf(x,y) \equiv y =_{\Sigma} zx</annotation></semantics></math>
+is true whenever
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>x</mi><annotation encoding="application/x-tex">x</annotation></semantics></math>
+is a suffix of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>y</mi><annotation encoding="application/x-tex">y</annotation></semantics></math>.</em></p>
+</div>
+<p>As such, we can define a new theory.</p>
+<div class="theorem">
+<p><strong>Theorem 8</strong>. <em>The theory
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>
+extended with the Formation rule<br />
+<center><img src="a4.png" height="25px"></center>
+<br>
+is decidable.</em></p>
+</div>
+<div class="proof">
+<p><em>Proof.</em> We assume that the reductions to eliminate
+concatenations, as were done in theorems 1 and 2, have occurred, and all
+clauses in
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>
+have been compiled into a LAVASS. As such, we only have to consider here
+constraints of the form
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>u</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">Suf(x,y)</annotation></semantics></math>
+We can constrict an NFA in the same way as the prior proof and intersect
+this with the LAVASS for the rest of the constraints. ◻</p>
+</div>
+<p>We can then use this to provide an alternate proof of the
+decidability of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>.</p>
+<div class="proof">
+<p><em>Proof.</em> The predicate
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>
+can be shown as
+<math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>V</mi><mn>2</mn></msub><mo stretchy="false" form="prefix">(</mo><mi>m</mi><mo>,</mo><mi>n</mi><mo stretchy="false" form="postfix">)</mo><mo>≡</mo><mo stretchy="false" form="prefix">|</mo><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mn>0</mn><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mi>n</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mo stretchy="false" form="prefix">|</mo><mn>1</mn><mi>z</mi><mo stretchy="false" form="prefix">|</mo><mi>∧</mi><mi>S</mi><mi>u</mi><mi>f</mi><mo stretchy="false" form="prefix">(</mo><mn>1</mn><mi>z</mi><mo>,</mo><mi>y</mi><mo stretchy="false" form="postfix">)</mo><mo>∧</mo><mo stretchy="false" form="prefix">|</mo><mi>m</mi><mo stretchy="false" form="prefix">|</mo><mo>=</mo><mi>y</mi></mrow><annotation encoding="application/x-tex">V_2(m,n) \equiv |z| = 0 \wedge |n| = |1z| \wedge Suf(1z,y) \wedge |m| = y</annotation></semantics></math>
+This is the same as the previous definition but checking for suffixes
+instead of concatenation, as was discussed before. This is a sentence of
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>
+with the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>S</mi><mi>u</mi><mi>f</mi></mrow><annotation encoding="application/x-tex">Suf</annotation></semantics></math>
+predicate. As we have already shown that this is a decidable theory, we
+can say that sentences in the language
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mover><msub><mi>T</mi><mrow><mi>n</mi><mi>c</mi></mrow></msub><mo accent="true">¯</mo></mover><annotation encoding="application/x-tex">\overline{T_{nc}}</annotation></semantics></math>
+that additionally make use of the
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>V</mi><mn>2</mn></msub><annotation encoding="application/x-tex">V_2</annotation></semantics></math>
+predicate are decidable. ◻</p>
+</div>
+<h1 class="unnumbered" id="acknowledgements">Acknowledgements</h1>
+<p>This research was undertaken as part of the University of Warwick
+Undergraduate Research Support Scheme. I thank my supervisor Dmitry
+Chistikov for his support and guidance in my research and the production
+of this paper.</p>
+<div id="refs" class="references csl-bib-body hanging-indent"
+role="list">
+<div id="ref-strings" class="csl-entry" role="listitem">
+Berzish, Murphy, Joel D. Day, Vijay Ganesh, et al. 2023. <span>“Towards
+More Efficient Methods for Solving Regular-Expression Heavy String
+Constraints.”</span> <em>Theoretical Computer Science</em> 943: 50–72.
+https://doi.org/<a
+href="https://doi.org/10.1016/j.tcs.2022.12.009">https://doi.org/10.1016/j.tcs.2022.12.009</a>.
+</div>
+<div id="ref-survey" class="csl-entry" role="listitem">
+Bès, Alexis. 2002. <span>“A Survey of Arithmetical Definability.”</span>
+<em>A Tribute to Maurice Boffa</em>, 1–54.
+</div>
+<div id="ref-dmitry" class="csl-entry" role="listitem">
+Chistikov, Dmitry. 2024. <span>“<span class="nocase">An Introduction to
+the Theory of Linear Integer Arithmetic</span>.”</span> In <em>44th
+IARCS Annual Conference on Foundations of Software Technology and
+Theoretical Computer Science (FSTTCS 2024)</em>, edited by Siddharth
+Barman and Sławomir Lasota, vol. 323. Leibniz International Proceedings
+in Informatics (LIPIcs). Schloss Dagstuhl – Leibniz-Zentrum
+f<span>ü</span>r Informatik. <a
+href="https://doi.org/10.4230/LIPIcs.FSTTCS.2024.1">https://doi.org/10.4230/LIPIcs.FSTTCS.2024.1</a>.
+</div>
+<div id="ref-lavass" class="csl-entry" role="listitem">
+Draghici, Andrei, Christoph Haase, and Florin Manea. 2024. <span>“<span
+class="nocase">Semënov Arithmetic, Affine VASS, and String
+Constraints</span>.”</span> In <em>41st International Symposium on
+Theoretical Aspects of Computer Science (STACS 2024)</em>, edited by
+Olaf Beyersdorff, Mamadou Moustapha Kanté, Orna Kupferman, and Daniel
+Lokshtanov, vol. 289. Leibniz International Proceedings in Informatics
+(LIPIcs). Schloss Dagstuhl – Leibniz-Zentrum f<span>ü</span>r
+Informatik. <a
+href="https://doi.org/10.4230/LIPIcs.STACS.2024.29">https://doi.org/10.4230/LIPIcs.STACS.2024.29</a>.
+</div>
+<div id="ref-open" class="csl-entry" role="listitem">
+Haase, Christoph, and Mikhail R. Starchak. 2025. <span>“Formal Languages
+and Arithmetic Theories: Recent Results and Open Problems.”</span> In
+<em>Developments in Language Theory - 29th International Conference,
+<span>DLT</span> 2025, Seoul, South Korea, August 19-22, 2025,
+Proceedings</em>, edited by Sang-Ki Ko and Florin Manea, vol. 16036.
+Lecture Notes in Computer Science. Springer. <a
+href="https://doi.org/10.1007/978-3-032-01475-7\_1">https://doi.org/10.1007/978-3-032-01475-7\_1</a>.
+</div>
+</div>
+</body>
+</html>
